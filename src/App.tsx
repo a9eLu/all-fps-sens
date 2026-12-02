@@ -85,7 +85,14 @@ export default function App() {
       <div className="container">
         <header className="header">
           <div>
-            <h1 className="title">AllFPS <span className="accent">Sens</span></h1>
+            <h1 className="title">
+              AllFPS <span className="accent">Sens</span>
+              <span style={{ display: 'block', fontSize: '0.78rem', fontWeight: 'normal', color: '#94a3b8', marginTop: '4px' }}>
+                {isJa
+                  ? 'FPS感度変換・振り向き距離（cm/180°）・eDPI一括計算ツール'
+                  : 'FPS Mouse Sensitivity Converter, cm/360 & eDPI Calculator'}
+              </span>
+            </h1>
             <p className="subtitle">
               {isJa ? '1つのゲーム感度から、主要FPSの最適感度と振り向き距離を一括変換' : 'Convert your sensitivity across major FPS games instantly'}
             </p>
@@ -229,7 +236,7 @@ export default function App() {
 
         <section className="info-section">
           <div className="info-card">
-            <h3 className="info-title">{isJa ? 'AllFPS Sens の使い方' : 'How to Use AllFPS Sens'}</h3>
+            <h2 className="info-title">{isJa ? 'AllFPS Sens の使い方' : 'How to Use AllFPS Sens'}</h2>
             <p className="info-text">
               {isJa
                 ? '普段プレイしている「元のゲーム」を選択し、お使いのマウスDPIとゲーム内感度を入力するだけで、他のFPSタイトルで同じ振り向き感覚になる感度を自動計算します。各ゲーム左側の★マークを押してお気に入り登録すると、自分のよく遊ぶゲームだけを絞り込んで表示できます。'
@@ -238,12 +245,88 @@ export default function App() {
           </div>
 
           <div className="info-card">
-            <h3 className="info-title">{isJa ? '振り向き距離 (cm/180°・360°) と eDPI とは？' : 'What are Turn Distance (cm/360) and eDPI?'}</h3>
+            <h2 className="info-title">{isJa ? '振り向き距離 (cm/180°・360°) と eDPI とは？' : 'What are Turn Distance (cm/360) and eDPI?'}</h2>
             <p className="info-text">
               {isJa
                 ? '振り向き距離は、ゲーム内でキャラクターを180度または360度回転させるのに必要なマウス移動距離（cm）です。異なるゲーム間でもこの距離を揃えることで、エイム感覚を維持しやすくなります。eDPI（DPI × ゲーム内感度）は、同じゲーム内でプレイヤー同士の感度を比較する際の基準値です。'
                 : 'Turn distance measures how many centimeters you must move your mouse to turn 180 or 360 degrees in-game. Matching this distance preserves muscle memory across games. eDPI (DPI × Sensitivity) lets you compare effective sensitivity with other players in the same title.'}
             </p>
+          </div>
+
+          <div className="info-card">
+            <h2 className="info-title">{isJa ? '主要FPSタイトル間の感度変換ガイド' : 'FPS Mouse Sensitivity Conversion Guide'}</h2>
+            <h3 style={{ fontSize: '0.92rem', fontWeight: 'bold', margin: '10px 0 4px', color: '#e2e8f0' }}>
+              {isJa ? 'VALORANT ⇔ Apex Legends / CS2 の感度変換' : 'VALORANT to Apex Legends & CS2 Conversion'}
+            </h3>
+            <p className="info-text" style={{ marginBottom: '12px' }}>
+              {isJa
+                ? 'VALORANTからApex Legendsへ移行する場合は感度を約3.18倍、Counter-Strike 2（CS2）へ移行する場合も約3.18倍に調整することで、同じマウス移動距離（振り向き）を維持できます。'
+                : 'To keep the exact same physical mouse movement (cm/360°), multiply your VALORANT sensitivity by approximately 3.1818 for both Apex Legends and Counter-Strike 2 (CS2).'}
+            </p>
+            <h3 style={{ fontSize: '0.92rem', fontWeight: 'bold', margin: '10px 0 4px', color: '#e2e8f0' }}>
+              {isJa ? 'Overwatch 2（OW2）の振り向き計算' : 'Overwatch 2 (OW2) Sensitivity & cm/360'}
+            </h3>
+            <p className="info-text">
+              {isJa
+                ? 'Overwatch 2はVALORANTの約10.6倍の数値設定となります。トラッキングエイムや視点移動が求められるヒーローを使う場合は、ミドルセンシ（振り向き20〜28cm前後）を基準に微調整するのがおすすめです。'
+                : 'Overwatch 2 sensitivity values are roughly 10.6 times higher than VALORANT. For tracking-heavy heroes, a medium sensitivity (around 40–56 cm/360° or 20–28 cm/180°) offers a solid balance between precision and fast turns.'}
+            </p>
+          </div>
+
+          <div className="info-card">
+            <h2 className="info-title">{isJa ? 'FPS 振り向き距離（180度回転）の感度タイプ目安' : 'Sensitivity Categories by Turn Distance (cm/180° & cm/360°)'}</h2>
+            <div style={{ overflowX: 'auto', marginTop: '10px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', color: '#cbd5e1' }}>
+                <thead>
+                  <tr style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}>
+                    <th style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px', textAlign: 'left' }}>
+                      {isJa ? '感度タイプ' : 'Category'}
+                    </th>
+                    <th style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px', textAlign: 'left' }}>
+                      {isJa ? '振り向き（180°）目安' : 'cm/180° (cm/360°)'}
+                    </th>
+                    <th style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px', textAlign: 'left' }}>
+                      {isJa ? '特徴・向いているプレイスタイル' : 'Playstyle & Best Fit'}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px', fontWeight: 'bold' }}>
+                      {isJa ? 'ローセンシ' : 'Low Sens'}
+                    </td>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px' }}>
+                      {isJa ? '30cm 以上' : '30cm+ (60cm+)'}
+                    </td>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px' }}>
+                      {isJa ? '遠距離の微調整やヘッドライン維持が安定しやすい（VALORANT・CS2向け）' : 'High precision for long-range micro-adjustments (VALORANT, CS2)'}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px', fontWeight: 'bold' }}>
+                      {isJa ? 'ミドルセンシ' : 'Medium Sens'}
+                    </td>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px' }}>
+                      {isJa ? '20cm 〜 30cm' : '20–30cm (40–60cm)'}
+                    </td>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px' }}>
+                      {isJa ? '精密エイムと視点移動のバランスが良く、全タイトルで汎用性が高い' : 'Balanced control and speed, versatile across all FPS titles'}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px', fontWeight: 'bold' }}>
+                      {isJa ? 'ハイセンシ' : 'High Sens'}
+                    </td>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px' }}>
+                      {isJa ? '20cm 未満' : 'Under 20cm (Under 40cm)'}
+                    </td>
+                    <td style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '8px' }}>
+                      {isJa ? '手首操作だけで素早いキャラコンや近距離の切り返しが可能（Apex・OW2向け）' : 'Fast wrist flicks and movement mechanics (Apex Legends, OW2)'}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 

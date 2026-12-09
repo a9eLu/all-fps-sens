@@ -351,21 +351,49 @@ export default function App() {
             <h3 className="info-title">
               {isJa ? 'プライバシーポリシー・免責事項' : 'Privacy Policy & Disclaimer'}
             </h3>
-            <p className="info-text" style={{ marginBottom: '12px' }}>
-              {isJa
-                ? '1. データの保存について：当サイトでは入力されたDPIや感度設定を利便性向上のためにお使いのブラウザ（localStorage）にのみ保存し、外部サーバーへ送信・収集することはありません。'
-                : '1. Local Storage: Your DPI and sensitivity preferences are stored locally in your browser (localStorage) for convenience and are never transmitted to external servers.'}
-            </p>
-            <p className="info-text" style={{ marginBottom: '12px' }}>
-              {isJa
-                ? '2. 広告配信について：当サイトでは第三者配信の広告サービス（Google AdSense等）を利用し、ユーザーの興味に応じた広告を表示するためにCookieを使用する場合があります。'
-                : '2. Advertising: This site may use third-party advertising services (such as Google AdSense) that use cookies to serve relevant ads.'}
-            </p>
-            <p className="info-text" style={{ marginBottom: '18px' }}>
-              {isJa
-                ? '3. 免責事項：計算結果の正確性には万全を期しておりますが、ゲームのアップデート等により実際の挙動と異なる場合があります。掲載されているゲーム名および商標は各権利所有者に帰属します。'
-                : '3. Disclaimer: While we strive for calculation accuracy, game updates may alter sensitivity scaling. All game titles and trademarks belong to their respective owners.'}
-            </p>
+            
+<p className="info-text" style={{ marginBottom: '12px' }}>
+  {isJa
+    ? '1. データの保存について：当サイトでは入力されたDPIや感度設定を利便性向上のため、お使いのブラウザ（localStorage）に保存します。'
+    : '1. Local Storage: Your DPI and sensitivity preferences are stored locally in your browser (localStorage) for convenience.'}
+</p>
+
+<p className="info-text" style={{ marginBottom: '12px' }}>
+  {isJa
+    ? '2. アクセス解析について：当サイトでは、利用状況の把握およびサービス改善のためにGoogle Analytics 4（GA4）を利用しています。Google AnalyticsはCookieなどを使用してアクセス情報を収集します。'
+    : '2. Analytics: This site uses Google Analytics 4 (GA4) to analyze website usage and improve our services. Google Analytics uses cookies and similar technologies to collect usage data.'}
+</p>
+
+<p className="info-text" style={{ marginBottom: '12px' }}>
+  <a
+    href="https://policies.google.com/privacy"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {isJa ? 'Google プライバシーポリシー' : 'Google Privacy Policy'}
+  </a>
+  {' / '}
+  <a
+    href="https://tools.google.com/dlpage/gaoptout"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {isJa ? 'アクセス解析の無効化' : 'Google Analytics Opt-out'}
+  </a>
+</p>
+
+<p className="info-text" style={{ marginBottom: '12px' }}>
+  {isJa
+    ? '3. 広告配信について：当サイトでは将来的にGoogle AdSenseなどの第三者配信広告サービスを導入する場合があります。これらのサービスは広告配信のためにCookieを使用する場合があります。'
+    : '3. Advertising: This site may introduce third-party advertising services such as Google AdSense in the future. These services may use cookies to deliver advertisements.'}
+</p>
+
+<p className="info-text" style={{ marginBottom: '18px' }}>
+  {isJa
+    ? '4. 免責事項：計算結果の正確性には万全を期しておりますが、ゲームのアップデート等により実際の挙動と異なる場合があります。掲載されているゲーム名および商標は各権利所有者に帰属します。'
+    : '4. Disclaimer: While we strive for calculation accuracy, game updates may alter sensitivity scaling. All game titles and trademarks belong to their respective owners.'}
+</p>
+
             <button type="button" className="lang-btn" onClick={() => setShowPrivacy(false)}>
               {isJa ? '閉じる' : 'Close'}
             </button>
